@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
 
-bootstrap/install_in-mem_gitea.sh &&
-  bootstrap/bootstrap_argocd-with-gitea.sh
+set -euo pipefail
+
+./install_app.sh apps/local-path-provisioner
+./install_app.sh apps/gitea
+./install_app.sh apps/argocd

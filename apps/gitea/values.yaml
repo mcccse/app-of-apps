@@ -19,18 +19,27 @@ gitea:
         PROVIDER: memory
       queue:
         TYPE: channel
+      packages:
+        ENABLED: true
+      registry:
+        ENABLED: true
+        STORAGE: local
+        PATH: /data/registry
+      repository:
+        ENABLE_PUSH_CREATE_USER: true
 
   service:
     http:
-      type: ClusterIP
+      type: NodePort
       port: 3000
+      nodePort: 30080
     ssh:
       type: ClusterIP
       port: 2222
 
   persistence:
     enabled: true
-    size: 10Gi
+    size: 20Gi
     storageClass: local-path
 
   postgresql-ha:
