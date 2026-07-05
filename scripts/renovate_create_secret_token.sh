@@ -8,20 +8,29 @@ set -euo pipefail
 # Configurable settings (override via environment variables if needed)
 GITEA_ENDPOINT="${GITEA_ENDPOINT:-http://localhost:3000}"
 GITEA_NS="${GITEA_NS:-gitea}"
-ADMIN_SECRET="${ADMIN_SECRET:-gitea-admin}"     # Secret containing admin creds
-ADMIN_USER_KEY="${ADMIN_USER_KEY:-admin-username}"    # Key for admin username in secret
-ADMIN_PASS_KEY="${ADMIN_PASS_KEY:-admin-password}"    # Key for admin password in secret
-TARGET_USER="${TARGET_USER:-admin}"                   # User to create the PAT for
-TOKEN_NAME="${TOKEN_NAME:-renovate}"            # Desired token name (will add suffix on conflict)
+ADMIN_SECRET="${ADMIN_SECRET:-gitea-admin}"  # Secret containing admin creds
+ADMIN_USER_KEY="${ADMIN_USER_KEY:-username}" # Key for admin username in secret
+ADMIN_PASS_KEY="${ADMIN_PASS_KEY:-password}" # Key for admin password in secret
+TARGET_USER="${TARGET_USER:-admin}"          # User to create the PAT for
+TOKEN_NAME="${TOKEN_NAME:-renovate}"         # Desired token name (will add suffix on conflict)
 RENOVATE_NS="${RENOVATE_NS:-renovate}"
 SECRET_NAME="${SECRET_NAME:-renovate-gitea-token}"
 # Gitea token scopes (JSON array). Default to full access for Renovate.
 SCOPES_JSON="${SCOPES_JSON:-[\"all\"]}"
 
 # Requirements
-command -v kubectl >/dev/null 2>&1 || { echo "kubectl not found in PATH" >&2; exit 1; }
-command -v curl >/dev/null 2>&1 || { echo "curl not found in PATH" >&2; exit 1; }
-command -v jq >/dev/null 2>&1 || { echo "jq not found in PATH" >&2; exit 1; }
+command -v kubectl >/dev/null 2>&1 || {
+  echo "kubectl not found in PATH" >&2
+  exit 1
+}
+command -v curl >/dev/null 2>&1 || {
+  echo "curl not found in PATH" >&2
+  exit 1
+}
+command -v jq >/dev/null 2>&1 || {
+  echo "jq not found in PATH" >&2
+  exit 1
+}
 
 # Fetch admin credentials from Kubernetes
 ADMIN_USER="$(kubectl -n "$GITEA_NS" get secret "$ADMIN_SECRET" -o jsonpath="{.data.$ADMIN_USER_KEY}" | base64 -d 2>/dev/null || true)"
