@@ -17,7 +17,7 @@ kube-prometheus-stack:
       image:
         registry: docker.io
         repository: prom/prometheus
-        tag: v2.53.4
+        tag: v3.13.1
       resources:
         requests:
           memory: 512Mi
