@@ -1,9 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base"],
-  "helmv3": {
-    "enabled": true
-  },
+  "extends": ["config:recommended"],
   "packageRules": [
     {
       "description": "Automerge patch-versioner i dev",
@@ -25,6 +22,21 @@
       "description": "Gruppera alla Helm-uppdateringar i samma PR",
       "matchManagers": ["helmv3"],
       "groupName": "helm chart dependencies"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versioner som ligger som standardvärden i shell-skript (NAMN=\"${NAMN:-1.2.3}\"). Raden ovanför har `# renovate: datasource=... depName=... [registryUrl=...]`.",
+      "managerFilePatterns": ["/\\.sh$/"],
+      "matchStrings": ["# renovate: datasource=(?<datasource>[a-z-]+) depName=(?<depName>\\S+)(?: registryUrl=(?<registryUrl>\\S+))?\\n[A-Z_]+=\"\\$\\{[A-Z_]+:-(?<currentValue>[^}\"]+)\\}\""]
+    },
+    {
+      "customType": "regex",
+      "description": "Container-images skrivna som `image: namn:tagg` i skripten.",
+      "managerFilePatterns": ["/\\.sh$/"],
+      "matchStrings": ["image:\\s*(?<depName>[^:\\s]+):(?<currentValue>[^\\s\"]+)"],
+      "datasourceTemplate": "docker"
     }
   ]
 }
