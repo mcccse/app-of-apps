@@ -1,0 +1,6 @@
+dependencies:
+- name: cloudnative-pg
+  repository: https://cloudnative-pg.github.io/charts/
+  version: 0.29.2
+digest: sha256:dcf92a6ba2ae936d443405dfef15679123e20dbad07a3127bd39c3dcb8a5892f
+generated: "2026-11-28T19:30:46.661025254Z"

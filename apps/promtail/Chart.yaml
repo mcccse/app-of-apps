@@ -5,5 +5,5 @@ type: application
 version: 0.1.0
 dependencies:
   - name: promtail
-    version: "*"   # renovate: datasource=helm registryUrl=https://grafana.github.io/helm-charts
+    version: 6.17.1   # renovate: datasource=helm registryUrl=https://grafana.github.io/helm-charts
     repository: https://grafana.github.io/helm-charts
