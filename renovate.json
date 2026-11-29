@@ -1,6 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
+  "constraints": {
+    "helm": "4.3.2"
+  },
   "packageRules": [
     {
       "description": "Automerge patch-versioner i dev",
