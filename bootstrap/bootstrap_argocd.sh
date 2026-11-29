@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ── Konfiguration ────────────────────────────────────────────
 # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm
-ARGOCD_VERSION="${ARGOCD_VERSION:-7.7.0}"          # Helm chart-version
+ARGOCD_VERSION="${ARGOCD_VERSION:-10.2.1}"          # Helm chart-version
 ARGOCD_NAMESPACE="${ARGOCD_NAMESPACE:-argocd}"
 GITEA_NAMESPACE="${GITEA_NAMESPACE:-gitea}"
 GITEA_SECRET="${GITEA_SECRET:-gitea-admin}"
