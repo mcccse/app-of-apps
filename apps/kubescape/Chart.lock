@@ -1,6 +1,6 @@
 dependencies:
 - name: kubescape-operator
   repository: https://kubescape.github.io/helm-charts/
-  version: 1.40.3
-digest: sha256:bb6274cff30fc546661ea97282d1a09e68928212c7398341b4d83b8dc8b652fe
-generated: "2026-11-28T19:29:47.456775245Z"
+  version: 1.42.0
+digest: sha256:9f5b032fef38186c75c3224d14cb54ca417b74e6fd3bdd58be007ab97877fc27
+generated: "2026-11-29T14:49:48.141865877Z"

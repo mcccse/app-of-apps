@@ -1,6 +1,6 @@
 dependencies:
 - name: reloader
   repository: https://stakater.github.io/stakater-charts/
-  version: 2.2.9
-digest: sha256:6dbeb0a9c5ec4e5ced78837d5564320fb56c9f0b3207980cb907a7ee2848b411
-generated: "2026-11-28T19:31:15.357079543Z"
+  version: 2.2.21
+digest: sha256:793351ffc4f37cc6ca9ed5433b7bfeefe4b3c1bcfc965454aa924b4fa27f6bc3
+generated: "2026-11-29T14:50:20.621367125Z"
