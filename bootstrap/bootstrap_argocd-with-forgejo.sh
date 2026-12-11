@@ -3,7 +3,7 @@ set -euo pipefail
 
 # ── Konfiguration ────────────────────────────────────────────
 # renovate: datasource=helm depName=argo-cd registryUrl=https://argoproj.github.io/argo-helm
-ARGOCD_VERSION="${ARGOCD_VERSION:-10.20.6}"          # Helm chart-version
+ARGOCD_VERSION="${ARGOCD_VERSION:-10.20.9}"          # Helm chart-version
 ARGOCD_NAMESPACE="${ARGOCD_NAMESPACE:-argocd}"
 FORGEJO_NAMESPACE="${FORGEJO_NAMESPACE:-forgejo}"
 FORGEJO_SECRET="${FORGEJO_SECRET:-forgejo-admin}"
